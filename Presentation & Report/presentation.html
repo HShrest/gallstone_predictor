@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallstone Risk AI Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 4rem;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+        .nav-button {
+            position: fixed;
+            bottom: 2rem;
+            background-color: rgba(0, 63, 92, 0.8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            z-index: 10;
+        }
+        .nav-button:hover {
+            background-color: rgba(0, 63, 92, 1);
+        }
+        #prevBtn {
+            left: 2rem;
+        }
+        #nextBtn {
+            right: 2rem;
+        }
+        .slide-counter {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #4a5568;
+            font-weight: 600;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <main id="presentation-container">
+
+        <!-- Slide 1: Title Slide -->
+        <section class="slide active bg-gray-50">
+            <div class="w-full max-w-4xl">
+                <h1 class="text-6xl font-extrabold text-[#003F5C]">Explainable AI for Gallstone Risk Stratification</h1>
+                <h3 class="mt-4 text-3xl text-[#58508D]">A Non-Invasive Approach to Proactive Clinical Screening</h3>
+                <p class="mt-12 text-2xl text-gray-600">[Harsh Shrest; Student code : iitmcs_2406140]</p>
+                <p class="mt-2 text-xl text-gray-500">Sep 11, 2025</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Clinical Challenge -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">The Problem with Traditional Gallstone Diagnosis</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center text-left">
+                    <ul class="space-y-6 text-2xl text-gray-700">
+                        <li class="p-4 bg-white rounded-lg shadow-sm"><strong>High Reliance on Imaging:</strong> Current definitive diagnosis depends on ultrasonography.</li>
+                        <li class="p-4 bg-white rounded-lg shadow-sm"><strong>Barriers to Access:</strong> Imaging can be expensive, time-consuming, and not universally available for routine screening.</li>
+                        <li class="p-4 bg-white rounded-lg shadow-sm"><strong>The Need:</strong> A clear need exists for a low-cost, non-invasive tool to identify at-risk patients early.</li>
+                    </ul>
+                    <div class="flex justify-center items-center p-8 bg-white rounded-lg shadow-lg">
+                        <div class="text-9xl">⚕️</div>
+                        <div class="ml-8 text-6xl space-y-4">
+                            <div>⏱️</div>
+                            <div>💲</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 3: Our Solution -->
+        <section class="slide bg-gray-50">
+             <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">An Innovative, Data-Driven Approach</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center text-left">
+                     <ul class="space-y-6 text-2xl text-gray-700">
+                        <li class="p-4 bg-white rounded-lg shadow-sm"><strong>Non-Invasive:</strong> Predicts risk using 12 readily available clinical data points.</li>
+                        <li class="p-4 bg-white rounded-lg shadow-sm"><strong>AI-Powered:</strong> Leverages a fine-tuned XGBoost machine learning model for high predictive power.</li>
+                        <li class="p-4 bg-white rounded-lg shadow-sm"><strong>Explainable:</strong> Designed not just to predict, but to provide clear, actionable insights for clinicians.</li>
+                    </ul>
+                    <div class="flex flex-col items-center justify-center space-y-4 p-8 bg-white rounded-lg shadow-lg">
+                        <div class="text-xl font-semibold bg-blue-100 text-blue-800 p-4 rounded-md shadow-sm w-64 text-center">Patient Data</div>
+                        <div class="text-4xl text-blue-400">⬇️</div>
+                        <div class="text-xl font-semibold bg-purple-100 text-purple-800 p-4 rounded-md shadow-sm w-64 text-center">AI Model</div>
+                        <div class="text-4xl text-purple-400">⬇️</div>
+                        <div class="text-xl font-semibold bg-green-100 text-green-800 p-4 rounded-md shadow-sm w-64 text-center">Risk Score & Insights</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Methodology -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-5xl">
+                 <h2 class="text-4xl font-bold text-[#003F5C] mb-12">How the Model Was Built</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-[#58508D] mb-2">Dataset</h3>
+                        <p class="text-lg text-gray-600">"Ankara VM Medical Park Hospital Gallstone Dataset" from the UCI ML Repository.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-[#58508D] mb-2">Features</h3>
+                        <p class="text-lg text-gray-600">A curated set of 12 non-imaging features (e.g., Age, BMI, ALT, AST, Triglyceride).</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-[#58508D] mb-2">Model</h3>
+                        <p class="text-lg text-gray-600">An XGBoost (Extreme Gradient Boosting) algorithm.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-[#58508D] mb-2">Training</h3>
+                        <p class="text-lg text-gray-600">The model was rigorously optimized through hyperparameter tuning to ensure maximum accuracy and reliability.</p>
+                    </div>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Slide 5: Key Metrics -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">How Well Does the Model Perform?</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="bg-white p-12 rounded-lg shadow-xl">
+                        <div class="text-8xl font-extrabold text-[#58508D]">72%</div>
+                        <h3 class="mt-4 text-3xl font-bold text-gray-700">Overall Accuracy</h3>
+                        <p class="mt-2 text-lg text-gray-500">Correctly predicts a patient's status 72% of the time.</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-lg shadow-xl">
+                        <div class="text-8xl font-extrabold text-[#BC5090]">0.80</div>
+                        <h3 class="mt-4 text-3xl font-bold text-gray-700">AUC-ROC Score</h3>
+                        <p class="mt-2 text-lg text-gray-500">Shows a strong ability to distinguish between high-risk and low-risk patients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Precision/Recall -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">A Deeper Look at Performance</h2>
+                <div class="grid md:grid-cols-2 gap-12 text-left">
+                     <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-3xl font-bold text-[#FF6361] mb-4">Precision (73%)</h3>
+                        <p class="text-xl text-gray-600">When the model predicts "High Risk," it is correct 73% of the time.</p>
+                        <p class="mt-2 text-lg text-gray-500 italic">This helps minimize unnecessary follow-ups.</p>
+                     </div>
+                     <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-3xl font-bold text-[#FFA600] mb-4">Recall (69%)</h3>
+                        <p class="text-xl text-gray-600">The model successfully identifies 69% of all patients who truly have gallstones.</p>
+                        <p class="mt-2 text-lg text-gray-500 italic">This ensures a majority of at-risk individuals are flagged.</p>
+                     </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 7: Case Study -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">Case Study: From Data to Decision</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Patient Profile</h3>
+                        <ul class="text-xl text-gray-600 list-disc list-inside space-y-2">
+                           <li><strong>Age:</strong> 50</li>
+                           <li><strong>Gender:</strong> Male</li>
+                           <li><strong>BMI:</strong> 25.00</li>
+                           <li><strong>(etc.)</strong></li>
+                        </ul>
+                    </div>
+                    <div class="text-center bg-[#003F5C] text-white p-12 rounded-lg shadow-2xl">
+                        <h3 class="text-2xl font-semibold opacity-80">Prediction Result</h3>
+                        <div class="text-7xl font-extrabold my-4">78.0%</div>
+                        <div class="text-2xl font-bold bg-red-500 rounded-full px-4 py-1 inline-block">(High Risk)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: SHAP -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-6xl">
+                 <h2 class="text-4xl font-bold text-[#003F5C] mb-12">Unpacking the AI's Logic with SHAP</h2>
+                 <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-gray-200 p-8 rounded-lg shadow-inner flex items-center justify-center h-96">
+                        <p class="text-gray-500 text-2xl font-semibold">[Insert SHAP Plot Screenshot Here]</p>
+                    </div>
+                    <div class="text-left space-y-4">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Key Takeaways</h3>
+                        <div class="p-4 bg-red-100 border-l-4 border-red-500 rounded-r-lg">
+                            <h4 class="font-bold text-red-800">Risk Drivers (Red)</h4>
+                            <p class="text-red-700">Elevated ALT, Triglyceride, and ALP levels were the primary factors increasing this patient's risk.</p>
+                        </div>
+                        <div class="p-4 bg-blue-100 border-l-4 border-blue-500 rounded-r-lg">
+                            <h4 class="font-bold text-blue-800">Mitigating Factors (Blue)</h4>
+                            <p class="text-blue-700">A normal AST level was the strongest factor decreasing the risk.</p>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Slide 9: Clinical Summary -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-4xl">
+                 <h2 class="text-4xl font-bold text-[#003F5C] mb-12">Actionable Insights for Clinicians</h2>
+                 <div class="bg-white p-8 rounded-lg shadow-xl border-t-8 border-[#58508D]">
+                    <blockquote class="text-2xl text-gray-700 leading-relaxed italic">"A high risk of gallstones, predicted to be 78%, is indicated due to abnormal liver enzyme levels, particularly elevated AST and ALT... Additionally, elevated triglyceride levels suggest a potential link to gallstone formation. Further evaluation is recommended..."</blockquote>
+                 </div>
+                 <p class="mt-6 text-lg text-gray-500">This summary translates complex model output into a simple, actionable clinical insight.</p>
+            </div>
+        </section>
+        
+        <!-- Slide 10: Conclusion -->
+        <section class="slide bg-gray-50">
+             <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">Value and Impact</h2>
+                <div class="grid md:grid-cols-2 gap-8 text-left text-lg">
+                    <div class="flex items-start space-x-4"><div class="text-3xl mt-1">🩺</div><p><strong>Effective Screening:</strong> Provides a reliable, non-invasive method for preliminary gallstone risk assessment.</p></div>
+                    <div class="flex items-start space-x-4"><div class="text-3xl mt-1">⚙️</div><p><strong>Resource Optimization:</strong> Helps clinicians prioritize high-risk patients for definitive imaging.</p></div>
+                    <div class="flex items-start space-x-4"><div class="text-3xl mt-1">🛡️</div><p><strong>Transparent & Trustworthy:</strong> Integrated explainability (SHAP & LLM) ensures the model is not a "black box."</p></div>
+                    <div class="flex items-start space-x-4"><div class="text-3xl mt-1">➕</div><p><strong>Potential for Early Intervention:</strong> Can lead to earlier detection and improved patient outcomes.</p></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 11: Limitations -->
+        <section class="slide bg-gray-50">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-[#003F5C] mb-12">Important Considerations</h2>
+                <div class="space-y-8 text-left">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Screening, Not Diagnosis</h3>
+                        <p class="text-lg text-gray-600">This tool is an aid for risk stratification, <strong>not</strong> a replacement for diagnostic imaging.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Dataset Specificity</h3>
+                        <p class="text-lg text-gray-600">The model is trained on a specific dataset and requires further validation on diverse populations before widespread clinical use.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Future Work</h3>
+                        <p class="text-lg text-gray-600">Explore additional features, test on external datasets, and conduct clinical validation studies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 12: Q&A -->
+        <section class="slide bg-[#003F5C]">
+            <div class="w-full max-w-4xl text-white">
+                <h1 class="text-8xl font-extrabold">Thank You</h1>
+                <h3 class="mt-8 text-4xl">Questions & Answers</h3>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="prevBtn" class="nav-button">‹ Prev</div>
+    <div id="nextBtn" class="nav-button">Next ›</div>
+    <div id="slideCounter" class="slide-counter"></div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                if (index === n) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            slideCounter.textContent = `${n + 1} / ${slides.length}`;
+            prevBtn.style.display = n === 0 ? 'none' : 'block';
+            nextBtn.style.display = n === slides.length - 1 ? 'none' : 'block';
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
+
